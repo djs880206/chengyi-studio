@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成懿制所｜高雄室內空間設計</title>
+<meta name="description" content="成懿制所空間設計，服務台南、高雄、屏東的居家設計、商業空間、舊屋翻新與預售屋客變。">
+<meta property="og:title" content="成懿制所空間設計">
+<meta property="og:description" content="服務台南、高雄、屏東的居家設計、商業空間、舊屋翻新與預售屋客變。">
+<meta property="og:image" content="https://djs880206.github.io/chengyi-studio/assets/cover.jpg">
+<meta property="og:url" content="https://djs880206.github.io/chengyi-studio/">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#33281f;--soft:#6d5d53;--line:#e4dcd5;--orange:#c9541f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;margin:0;line-height:1.4;text-wrap:balance}
+h1{font-size:32px}h2{font-size:22px}h3{font-size:19px}
+p,dl,dd{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+:focus:not(:focus-visible){outline:0}
+
+#home{position:relative;min-height:100vh;min-height:100svh;background:#e2dfda;overflow:hidden}
+#home>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%}
+.title{position:absolute;left:57%;top:13vh;display:grid;justify-items:start}
+.title img{width:92px;height:92px;margin-bottom:22px}
+.title h1{font-size:clamp(38px,4.4vw,64px);line-height:1.15}
+.title p{margin:14px 0 26px;color:#4d4037}
+.enter{display:inline-flex;align-items:center;min-height:48px;padding:0 30px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500}
+.enter:hover{background:var(--orange)}
+
+#site{display:grid;grid-template-columns:240px minmax(0,1fr)}
+aside{position:sticky;top:0;height:100vh;padding:44px 20px 32px 40px;display:flex;flex-direction:column}
+.brand img{width:104px}
+nav{display:grid;margin-top:44px}
+nav a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:500}
+nav a:hover,nav a[aria-current]{color:var(--orange)}
+aside .ig{margin-top:auto;font-size:14px;color:var(--soft)}
+main{padding:44px 40px 72px 12px;min-height:100vh;max-width:1360px}
+.lede{color:var(--soft);margin-top:4px}
+.note{font-size:14px;color:var(--soft)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 24px;margin-bottom:24px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px 10px}
+.grid a{text-decoration:none}
+.pic{position:relative;overflow:hidden;background:#e9e0d8}
+.pic>img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .8s}
+a:hover .pic>img{transform:scale(1.025)}
+.grid h2{margin-top:12px}
+.grid p{color:var(--soft);font-size:15px}
+
+.facts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 6vw;margin:32px 0}
+.facts dl{display:flex;flex-wrap:wrap;gap:16px 36px}
+dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-weight:500;font-size:18px}
+.pair{display:flex;justify-content:space-between;gap:16px;margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
+.pair a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:500}.pair a:hover{color:var(--orange)}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 6vw;align-items:start}
+.two p+p{margin-top:16px}
+.tall>img{aspect-ratio:4/5!important;object-position:62% 50%}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shots .pic:nth-child(3n){grid-column:1/-1}
+.info{margin-top:40px;border-top:1px solid var(--line)}
+.info div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.info dd{font-size:16px}
+.list{list-style:none;padding:0;margin:32px 0 56px;display:grid;grid-template-columns:1fr 1fr;gap:32px 6vw}
+.list p{color:var(--soft)}
+.start{background:#efe6de;padding:clamp(24px,4vw,48px);display:grid;gap:18px;justify-items:start}
+.start p{max-width:36em}
+@media(max-width:820px){
+ #site{display:block}
+ aside{position:static;height:auto;padding:18px 20px 6px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 16px}
+ .brand img{width:64px}
+ nav{display:flex;flex-wrap:wrap;gap:0 20px;margin:0 0 0 auto}
+ aside .ig{display:none}
+ main{padding:20px 20px 56px;min-height:0}
+ .facts,.two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:620px){
+ .grid,.list{grid-template-columns:minmax(0,1fr)}
+ nav{margin:6px 0 0;width:100%}
+ #home{display:flex;flex-direction:column}
+ #home>img{position:static;order:2;flex:1;height:52vh;object-position:60% 60%}
+ .title{position:static;padding:44px 24px 32px}.title img{width:76px;height:76px}
+}
+@media(prefers-reduced-motion:reduce){.pic>img{transition:none}}
+</style>
+</head>
+<body>
+<section id="home-view" data-view="home"><div id="home">
+ <img src="assets/cover.jpg" width="2400" height="1600" alt="落地窗透進柔光的客廳，米白沙發旁有一張木質茶几">
+ <div class="title"><img src="assets/mark.png" alt=""><h1>成懿制所</h1><p>空間設計　台南、高雄、屏東</p><a class="enter" href="#work">進入網站</a></div>
+</div></section>
+
+<div id="site" hidden>
+ <aside>
+  <a class="brand" href="#home"><img src="assets/logo.png" width="720" height="690" alt="成懿制所，回到封面"></a>
+  <nav aria-label="主選單"><a href="#work">作品</a><a href="#about">關於</a><a href="#service">服務</a><a href="#contact">聯絡</a><a href="https://djs880206.github.io/chengyi-consult/">預約諮詢</a></nav>
+  <a class="ig" href="https://www.instagram.com/c.y__interior_design/">Instagram</a>
+ </aside>
+ <main id="main" tabindex="-1">
+  <section data-view="work" hidden>
+   <div class="head"><h1>作品</h1></div>
+   <div class="grid" id="grid"></div>
+  </section>
+  <section data-view="project" hidden id="project"></section>
+  <section data-view="about" hidden>
+   <div class="two"><div>
+    <h1>概念先行，再談風格</h1>
+    <p style="margin-top:20px">設計不盲從流行，而是建立長期耐看的視覺結構。我們從您的生活方式與空間機能出發，把想法整理成一個清楚的概念，再落實到動線、收納、光線與材質。</p>
+    <p>在這裡，我們珍惜每一份對美好生活的想像，相信空間不只是建構，更是生活態度的流動與綻放。</p>
+    <dl class="info"><div><dt>專業證照</dt><dd>專業設計技術人員<br>建築物室內裝修工程管理乙級</dd></div><div><dt>服務地區</dt><dd>台南、高雄、屏東</dd></div><div><dt>統一編號</dt><dd>60471710</dd></div></dl>
+   </div><div class="pic tall"><img src="assets/work/a05.jpg" width="1800" height="1200" alt="玄關旁的立體木格柵牆"></div></div>
+  </section>
+  <section data-view="service" hidden>
+   <h1>服務</h1><p class="lede">從預售屋到老屋，住家到店面</p>
+   <ul class="list">
+    <li><h3>居家設計</h3><p>整體住宅的格局、收納與風格規劃</p></li>
+    <li><h3>商業空間</h3><p>把品牌精神轉化成店面與辦公場域</p></li>
+    <li><h3>預售屋客變規劃</h3><p>交屋前先調整隔間與水電位置</p></li>
+    <li><h3>舊屋翻新</h3><p>重新整理中古屋與老屋的使用機能</p></li>
+    <li><h3>局部裝修</h3><p>只改造最需要改變的那個空間</p></li>
+    <li><h3>系統規劃</h3><p>以系統櫃整合收納與日常動線</p></li>
+   </ul>
+   <div class="start"><h2>從一份問卷開始</h2><p>告訴我們空間狀態、坪數、喜好的風格與預算，並選擇方便聯繫的時段，我們會用心閱讀，再與您聯繫。</p><a class="enter" href="https://djs880206.github.io/chengyi-consult/">填寫預約諮詢表</a></div>
+  </section>
+  <section data-view="contact" hidden>
+   <div class="two"><div><h1>聯絡</h1>
+    <dl class="info" style="margin-top:24px"><div><dt>地址</dt><dd>高雄市三民區北安街98號</dd></div><div><dt>服務時間</dt><dd>週一至週五 09:00–18:00</dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/c.y__interior_design/">@c.y__interior_design</a></dd></div></dl>
+    <p style="margin:32px 0 18px">想聊聊您的空間，請先填寫預約問卷。</p><a class="enter" href="https://djs880206.github.io/chengyi-consult/">填寫預約諮詢表</a>
+   </div><div class="pic"><img src="assets/work/c09.jpg" width="1800" height="1200" alt="木質床頭板與白色收納牆的臥室"></div></div>
+  </section>
+ </main>
+</div>
+
+<script>
+{
+// 作品資料：照片放在 assets/work，檔名是 key 加上 01 到 10
+const works=[
+ {id:'muying',k:'a',n:'木影和序',p:'和野學',d:'立體木格柵、同心圓木吊燈與淺木色櫃體，串起玄關、餐廳與客廳'},
+ {id:'huguang',k:'b',n:'弧光日常',p:'和野學',d:'圓弧收邊的電視牆隔開客廳與廚房，玻璃展示櫃收進日常收藏'},
+ {id:'xingyue',k:'c',n:'星玥映境',p:'星玥灣',d:'整面白櫃搭配木色檯面，活動餐桌可以收進櫃體裡'},
+ {id:'maoju',k:'d',n:'貓居留光',p:'和野學',d:'牆上的跳台、貓屋與吊床，讓貓和家人共用一個客廳'}
+];
+const $=i=>document.getElementById(i);
+const pic=(w,i,lazy)=>`<div class="pic"><img src="assets/work/${w.k}${String(i).padStart(2,'0')}.jpg" width="1800" height="1200" alt="${w.p}${w.n}完工照 ${i}"${lazy?' loading="lazy"':''}></div>`;
+$('grid').innerHTML=works.map(w=>`<a href="#${w.id}">${pic(w,1)}<h2>${w.n}</h2><p>${w.p}</p></a>`).join('');
+const views=[...document.querySelectorAll('[data-view]')],names=views.map(v=>v.dataset.view);
+const show=first=>{
+ const h=location.hash.slice(1),k=works.findIndex(w=>w.id===h),v=k>=0?'project':names.includes(h)&&h!=='project'?h:'home';
+ if(k>=0){const w=works[k],p=works[(k+3)%4],q=works[(k+1)%4];
+  $('project').innerHTML=pic(w,1)+`<div class="facts"><div><h1>${w.n}</h1><p class="lede">${w.p}</p></div><p>${w.d}</p></div><div class="shots">`+[2,3,4,5,6,7,8,9,10].map(i=>pic(w,i,i>4)).join('')+`</div><div class="pair"><a href="#${p.id}">上一件：${p.n}</a><a href="#${q.id}">下一件：${q.n}</a></div>`}
+ views.forEach(e=>e.hidden=e.dataset.view!==v);$('site').hidden=v==='home';
+ document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+(k>=0?'work':v);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ if(!first){scrollTo(0,0);if(v!=='home')$('main').focus({preventScroll:true})}
+};
+addEventListener('hashchange',()=>show());show(true);
+}
+</script>
+</body>
+</html>
