@@ -52,12 +52,14 @@ nav{display:grid;margin-top:44px}
 nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}
 nav a:hover,nav a[aria-current]{color:var(--orange)}
 aside .ig{margin-top:auto;font-size:14px;color:var(--soft)}
-main{padding:44px 40px 72px 12px;min-height:100vh;max-width:1360px}
+main{padding:44px 40px 72px 12px;min-height:100vh}
+[data-view]:not([data-view=work]):not([data-view=home]){max-width:1308px}
+[data-view=work]{max-width:1680px}
 .lede{color:var(--soft);margin-top:4px}
 .note{font-size:14px;color:var(--soft)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 24px;margin-bottom:24px}
 
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 10px}
 .grid a{text-decoration:none}
 .pic{position:relative;overflow:hidden;background:#e9e0d8}
 .pic>img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .8s}
@@ -91,6 +93,7 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
  aside .ig{display:none}
  main{padding:20px 20px 56px;min-height:0}
  .facts,.two{grid-template-columns:minmax(0,1fr)}
+ .grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:620px){
  .grid,.list{grid-template-columns:minmax(0,1fr)}
@@ -155,15 +158,19 @@ const works=[
  {id:'muying',k:'a',n:'木影和序',p:'和野學',d:'立體木格柵、同心圓木吊燈與淺木色櫃體，串起玄關、餐廳與客廳'},
  {id:'cangqu',k:'b',n:'藏趣',p:'和野學',d:'圓弧收邊的電視牆隔開客廳與廚房，玻璃展示櫃收進日常收藏'},
  {id:'muzhi',k:'c',n:'木質玥光',p:'星玥灣',d:'整面白櫃搭配木色檯面，活動餐桌可以收進櫃體裡'},
- {id:'liangbing',k:'d',n:'兩餅一家',p:'和野學',d:'牆上的跳台、貓屋與吊床，讓貓和家人共用一個客廳'}
+ {id:'liangbing',k:'d',n:'兩餅一家',p:'和野學',d:'牆上的跳台、貓屋與吊床，讓貓和家人共用一個客廳'},
+ {id:'xingyue',k:'e',n:'星玥映境',p:'星玥灣',d:'圓弧窗框把光線引進客廳，小孩房以柔和藍與木色拼出積木般的床頭'},
+ {id:'guangzhu',k:'f',n:'光築木語',p:'',d:'米杏色搭配胡桃木，格柵、玻璃窗與黃光串起餐廳、客廳和書房'},
+ {id:'riguang',k:'g',n:'日光森語',p:'繪上品',d:'木紋櫃體搭配米色塗料，圓弧天花順著大樑，化解廚房的壓迫感'},
+ {id:'liubai',k:'h',n:'留白一二',p:'鳳凰villa',d:'石紋電視牆隔出客廳與工作區，把收納和展示整合在小宅動線裡'}
 ];
 const $=i=>document.getElementById(i);
-const pic=(w,i,lazy)=>`<div class="pic"><img src="assets/work/${w.k}${String(i).padStart(2,'0')}.jpg" width="1800" height="1200" alt="${w.p}${w.n}完工照 ${i}"${lazy?' loading="lazy"':''}></div>`;
+const pic=(w,i,lazy)=>`<div class="pic"><img src="assets/work/${w.k}${String(i).padStart(2,'0')}.jpg" width="1800" height="1200" alt="${w.n}完工照 ${i}"${lazy?' loading="lazy"':''}></div>`;
 $('grid').innerHTML=works.map(w=>`<a href="#${w.id}">${pic(w,1)}<h2>${w.n}</h2><p>${w.p}</p></a>`).join('');
 const views=[...document.querySelectorAll('[data-view]')],names=views.map(v=>v.dataset.view);
 const show=first=>{
  const h=location.hash.slice(1),k=works.findIndex(w=>w.id===h),v=k>=0?'project':names.includes(h)&&h!=='project'?h:'home';
- if(k>=0){const w=works[k],p=works[(k+3)%4],q=works[(k+1)%4];
+ if(k>=0){const w=works[k],p=works[(k+works.length-1)%works.length],q=works[(k+1)%works.length];
   $('project').innerHTML=pic(w,1)+`<div class="facts"><div><h1>${w.n}</h1><p class="lede">${w.p}</p></div><p>${w.d}</p></div><div class="shots">`+[2,3,4,5,6,7,8,9,10].map(i=>pic(w,i,i>4)).join('')+`</div><div class="pair"><a href="#${p.id}">上一件：${p.n}</a><a href="#${q.id}">下一件：${q.n}</a></div>`}
  views.forEach(e=>e.hidden=e.dataset.view!==v);$('site').hidden=v==='home';
  document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+(k>=0?'work':v);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
