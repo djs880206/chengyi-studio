@@ -143,9 +143,9 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-weight:500;font-size
 // 作品資料：照片放在 assets/work，檔名是 key 加上 01 到 10
 const works=[
  {id:'muying',k:'a',n:'木影和序',p:'和野學',d:'立體木格柵、同心圓木吊燈與淺木色櫃體，串起玄關、餐廳與客廳'},
- {id:'huguang',k:'b',n:'弧光日常',p:'和野學',d:'圓弧收邊的電視牆隔開客廳與廚房，玻璃展示櫃收進日常收藏'},
- {id:'xingyue',k:'c',n:'星玥映境',p:'星玥灣',d:'整面白櫃搭配木色檯面，活動餐桌可以收進櫃體裡'},
- {id:'maoju',k:'d',n:'貓居留光',p:'和野學',d:'牆上的跳台、貓屋與吊床，讓貓和家人共用一個客廳'}
+ {id:'cangqu',k:'b',n:'藏趣',p:'和野學',d:'圓弧收邊的電視牆隔開客廳與廚房，玻璃展示櫃收進日常收藏'},
+ {id:'muzhi',k:'c',n:'木質玥光',p:'星玥灣',d:'整面白櫃搭配木色檯面，活動餐桌可以收進櫃體裡'},
+ {id:'liangbing',k:'d',n:'兩餅一家',p:'和野學',d:'牆上的跳台、貓屋與吊床，讓貓和家人共用一個客廳'}
 ];
 const $=i=>document.getElementById(i);
 const pic=(w,i,lazy)=>`<div class="pic"><img src="assets/work/${w.k}${String(i).padStart(2,'0')}.jpg" width="1800" height="1200" alt="${w.p}${w.n}完工照 ${i}"${lazy?' loading="lazy"':''}></div>`;
