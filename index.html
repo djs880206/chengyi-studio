@@ -13,13 +13,13 @@
 <link rel="icon" type="image/png" href="assets/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#33281f;--soft:#6d5d53;--line:#e4dcd5;--orange:#c9541f}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;margin:0;line-height:1.4;text-wrap:balance}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.8 "Noto Serif TC","Songti TC","PMingLiU",serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;margin:0;line-height:1.4;text-wrap:balance}
 h1{font-size:32px}h2{font-size:22px}h3{font-size:19px}
 p,dl,dd{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
@@ -31,14 +31,14 @@ p,dl,dd{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
 .title img{width:92px;height:92px;margin-bottom:22px}
 .title h1{font-size:clamp(38px,4.4vw,64px);line-height:1.15}
 .title p{margin:14px 0 26px;color:#4d4037}
-.enter{display:inline-flex;align-items:center;min-height:48px;padding:0 30px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500}
+.enter{display:inline-flex;align-items:center;min-height:48px;padding:0 30px;background:var(--ink);color:#fff;text-decoration:none}
 .enter:hover{background:var(--orange)}
 
 #site{display:grid;grid-template-columns:240px minmax(0,1fr)}
 aside{position:sticky;top:0;height:100vh;padding:44px 20px 32px 40px;display:flex;flex-direction:column}
 .brand img{width:104px}
 nav{display:grid;margin-top:44px}
-nav a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:500}
+nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}
 nav a:hover,nav a[aria-current]{color:var(--orange)}
 aside .ig{margin-top:auto;font-size:14px;color:var(--soft)}
 main{padding:44px 40px 72px 12px;min-height:100vh;max-width:1360px}
@@ -56,9 +56,9 @@ a:hover .pic>img{transform:scale(1.025)}
 
 .facts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 6vw;margin:32px 0}
 .facts dl{display:flex;flex-wrap:wrap;gap:16px 36px}
-dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-weight:500;font-size:18px}
+dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
 .pair{display:flex;justify-content:space-between;gap:16px;margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
-.pair a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:500}.pair a:hover{color:var(--orange)}
+.pair a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}.pair a:hover{color:var(--orange)}
 
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 6vw;align-items:start}
 .two p+p{margin-top:16px}
