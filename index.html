@@ -79,8 +79,8 @@ main{padding:44px 40px 72px 12px;min-height:100vh}
 .note{font-size:14px;color:var(--soft)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 24px;margin-bottom:24px}
 
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 10px}
-.grid a{text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid a{position:relative;display:block;text-decoration:none}
 .pic{position:relative;overflow:hidden;background:#e9e0d8}
 .pic>img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .8s}
 a:hover .pic>img{transform:scale(1.025)}
@@ -94,8 +94,11 @@ a:hover .pic>img{transform:scale(1.025)}
 .fx-curtain h2,.fx-curtain p{transition:opacity .7s calc(var(--late,0s) + .7s)}
 .fx-curtain .wait .pic{clip-path:inset(0 100% 0 0);transition:none}
 .fx-curtain .wait :is(h2,p){opacity:0;transition:none}
-.grid h2{margin-top:12px;line-height:1.2}
-.grid p{color:var(--soft);font-size:13px;line-height:1.3;margin-top:-1px}
+/* 名稱疊在照片左下角；浮水印在下方正中間，不要蓋到 */
+.grid .pic::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 70% at 0 100%,rgb(30 20 12/.72),rgb(30 20 12/.42) 45%,transparent)}
+.name{position:absolute;left:18px;bottom:16px;color:#fff;text-shadow:0 1px 3px rgb(30 20 12/.55)}
+.grid h2{line-height:1.2}
+.grid p{font-size:13px;line-height:1.3}
 /* 點作品後，縮圖放大到內頁第一張照片的位置 */
 ::view-transition-group(photo){animation-duration:1.1s;animation-timing-function:cubic-bezier(.45,0,.15,1)}
 ::view-transition-image-pair(photo){overflow:hidden}
@@ -212,7 +215,7 @@ const works=[
 ];
 const $=i=>document.getElementById(i);
 const pic=(w,i,lazy)=>`<div class="pic"><img src="assets/work/${w.k}${String(i).padStart(2,'0')}.jpg" width="1800" height="1200" alt="${w.n}完工照 ${i}"${lazy?' loading="lazy"':''}></div>`;
-$('grid').innerHTML=works.map(w=>`<a href="#${w.id}">${pic(w,1,1)}<h2>${w.n}</h2><p>${w.p}</p></a>`).join('');
+$('grid').innerHTML=works.map(w=>`<a href="#${w.id}">${pic(w,1,1)}<div class="name"><h2>${w.n}</h2><p>${w.p}</p></div></a>`).join('');
 // 作品列表的捲動動畫，改這一行就能切換：'rise' 漸顯上浮、'parallax' 圖片視差、'curtain' 遮罩展開、'rise letters' 漸顯上浮加名稱逐字淡入、'' 不要動畫
 const scrollEffect='rise letters',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(scrollEffect&&!still)$('grid').classList.add(...scrollEffect.split(' ').map(x=>'fx-'+x));
