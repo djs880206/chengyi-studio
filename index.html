@@ -84,9 +84,10 @@ main{padding:44px 40px 72px 12px;min-height:100vh}
 .pic{position:relative;overflow:hidden;background:#e9e0d8}
 .pic>img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .8s}
 a:hover .pic>img{transform:scale(1.025)}
-/* 捲動動畫「漸顯上浮」：.wait 由下方程式加上與移除 */
-.grid a{transition:opacity .9s ease-out var(--late,0s),translate 1.1s cubic-bezier(.2,.65,.25,1) var(--late,0s)}
-.grid a.wait{opacity:0;translate:0 56px;transition:none}
+/* 捲動動畫：由程式裡的 scrollEffect 選一種 */
+.fx-parallax .pic>img{scale:1.24;translate:0 var(--shift,0);will-change:translate}
+.fx-rise a{transition:opacity .9s ease-out var(--late,0s),translate 1.1s cubic-bezier(.2,.65,.25,1) var(--late,0s)}
+.fx-rise a.wait{opacity:0;translate:0 56px;transition:none}
 .grid h2{margin-top:12px;line-height:1.2}
 .grid p{color:var(--soft);font-size:13px;line-height:1.3;margin-top:-1px}
 /* 點作品後，縮圖放大到內頁第一張照片的位置 */
@@ -206,8 +207,25 @@ const works=[
 const $=i=>document.getElementById(i);
 const pic=(w,i,lazy)=>`<div class="pic"><img src="assets/work/${w.k}${String(i).padStart(2,'0')}.jpg" width="1800" height="1200" alt="${w.n}完工照 ${i}"${lazy?' loading="lazy"':''}></div>`;
 $('grid').innerHTML=works.map(w=>`<a href="#${w.id}">${pic(w,1,1)}<h2>${w.n}</h2><p>${w.p}</p></a>`).join('');
-// 捲動動畫「漸顯上浮」：作品捲進畫面時由下往上浮現，同時出現的依序錯開；捲回上方後再往下會重播
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+// 作品列表的捲動動畫，改這一行就能切換：'parallax' 圖片視差、'rise' 漸顯上浮、'' 不要動畫
+const scrollEffect='parallax',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(scrollEffect&&!still)$('grid').classList.add('fx-'+scrollEffect);
+// 圖片視差：照片比外框大一些，捲動時在框裡移動得比頁面慢
+if(scrollEffect==='parallax'&&!still){
+ const frames=[...$('grid').querySelectorAll('.pic')];let queued;
+ const move=()=>{
+  queued=0;
+  const at=frames.map(f=>f.getBoundingClientRect());
+  at.forEach((r,i)=>{if(r.height&&r.bottom>-200&&r.top<innerHeight+200){
+   const p=(r.top+r.height/2-innerHeight/2)/((innerHeight+r.height)/2);
+   frames[i].style.setProperty('--shift',(-12*Math.max(-1,Math.min(1,p))).toFixed(2)+'%');
+  }});
+ };
+ const ask=()=>{queued||=requestAnimationFrame(move)};
+ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);new ResizeObserver(ask).observe($('grid'));
+}
+// 漸顯上浮：作品捲進畫面時由下往上浮現，同時出現的依序錯開；捲回上方後再往下會重播
+if(scrollEffect==='rise'&&!still){
  const watch=new IntersectionObserver(list=>{
   let n=0;
   list.forEach(({target:a,isIntersecting:seen,intersectionRatio:r,boundingClientRect:box})=>{
@@ -235,14 +253,18 @@ let from;
 $('grid').addEventListener('click',e=>{if(!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))from=e.target.closest('a')?.querySelector('.pic');if(from)history.replaceState({y:scrollY},'')});
 addEventListener('hashchange',()=>{
  const thumb=from;from=null;
- if(!thumb||!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return show();
+ if(!thumb||!document.startViewTransition||still)return show();
  let photo;
+ const {scale,translate}=getComputedStyle(thumb.firstElementChild);
  thumb.style.viewTransitionName='photo';
  document.startViewTransition(async()=>{
   thumb.style.viewTransitionName='';
   show();
   photo=$('project').querySelector('.pic');
-  if(photo){photo.style.viewTransitionName='photo';await photo.firstElementChild.decode().catch(()=>{})}
+  if(photo){photo.style.viewTransitionName='photo';
+   // 縮圖有視差時是放大裁切的，放大途中順勢回到完整照片
+   if(scale!=='none')photo.firstElementChild.animate([{scale,translate},{scale:'1',translate:'0 0'}],{duration:1100,easing:'cubic-bezier(.45,0,.15,1)'});
+   await photo.firstElementChild.decode().catch(()=>{})}
  }).finished.finally(()=>{if(photo)photo.style.viewTransitionName=''});
 });
 show(true);
