@@ -142,6 +142,9 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
    上半部從線往上滑出、下半部往下滑出，穿過柔邊才慢慢清楚；進到畫面裡（程式加 .in）才開始 */
 @property --soft-edge{syntax:"<length>";inherits:false;initial-value:0px}
 .steps{--gap:34px;--seal:52px;--wait:1.2s;list-style:none;counter-reset:step;padding:0;margin:48px 0 88px;display:grid;--col:minmax(0,clamp(356px,24vw,440px));grid-template-columns:minmax(0,1fr) var(--col) var(--col) minmax(0,250px) minmax(0,1fr);gap:0 24px}
+/* 首頁：規劃流程接在作品列表下面，不重複放預約區塊 */
+[data-view=work]:not([hidden])~[data-view=process]{margin-top:120px}
+[data-view=work]:not([hidden])~[data-view=process] .start{display:none}
 /* 三欄置中，左右各留一欄空白；主橫線橫跨全部 */
 .steps>li:nth-child(3n+1){grid-column:2}.steps>li:nth-child(3n+2){grid-column:3}.steps>li:nth-child(3n){grid-column:4}
 /* 圓章在主線正中央：圓章先出現，線再從左右兩側延伸，然後步驟才滑出（--wait） */
@@ -219,7 +222,7 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
     <dl class="info"><div><dt>專業證照</dt><dd>專業設計技術人員<br>建築物室內裝修工程管理乙級</dd></div><div><dt>服務地區</dt><dd>台南、高雄、屏東</dd></div><div><dt>統一編號</dt><dd>60471710</dd></div></dl>
    </div><div class="pic tall"><img src="assets/work/a05.jpg" width="1800" height="1200" alt="玄關旁的立體木格柵牆"></div></div>
   </section>
-  <section data-view="process" hidden>
+  <section data-view="process" hidden id="process-view">
    <h1><span lang="en">Process</span><small>規劃流程</small></h1>
    <ol class="steps">
     <li><div><h3>諮詢討論</h3><ul><li>填寫預約諮詢表單</li><li>線上或公司初步設計討論</li><li>說明規劃流程與收費方式</li></ul></div></li>
@@ -275,17 +278,24 @@ if(matchMedia('(hover:none)').matches){
  const middle=new IntersectionObserver(list=>list.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-49% 0px -49% 0px'});
  cards.forEach(a=>middle.observe(a));
 }
-// 規劃流程的步驟進到畫面裡才浮現；離開頁面後重置，下次打開會重播
-const steps=new IntersectionObserver(list=>list.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)));
-document.querySelectorAll('.steps>li').forEach(li=>steps.observe(li));
+// 規劃流程：電腦版等主線捲進畫面才六個步驟一起播放；手機版（直排）各步驟進到畫面才浮現
+const steps=[...document.querySelectorAll('.steps>li')],stacked=matchMedia('(max-width:620px)');
+const reveal=new IntersectionObserver(list=>list.forEach(e=>{
+ if(!e.isIntersecting)return;
+ if(stacked.matches)e.target.classList.add('in');
+ else if(e.target===steps[3])steps.forEach(li=>li.classList.add('in'));
+}),{rootMargin:'0px 0px -8% 0px'});
+// 換頁時重置，下次捲到或打開會重播
+const rewind=()=>{$('process-view').hidden=true;$('process-view').offsetWidth;steps.forEach(li=>{li.classList.remove('in');reveal.unobserve(li);reveal.observe(li)})};
 const views=[...document.querySelectorAll('[data-view]')],names=views.map(v=>v.dataset.view);
 const show=first=>{
  const h=location.hash.slice(1).replace(/^service$/,'process'), // 舊的服務頁網址轉到規劃流程
   k=works.findIndex(w=>w.id===h),v=k>=0?'project':names.includes(h)&&h!=='project'?h:'home';
  if(k>=0){const w=works[k],p=works[(k+works.length-1)%works.length],q=works[(k+1)%works.length];
   $('project').innerHTML=pic(w,1)+`<div class="facts"><div><h1>${w.n}</h1><p class="lede">${w.p}</p></div><p>${w.d}</p></div><div class="shots">`+[2,3,4,5,6,7,8,9,10].map(i=>pic(w,i,i>4)).join('')+`</div><div class="pair"><a href="#${p.id}">上一件：${p.n}</a><a href="#${q.id}">下一件：${q.n}</a></div>`}
- // 首頁：封面往下捲動就是作品列表
- views.forEach(e=>e.hidden=e.dataset.view!==v&&!(v==='home'&&e.dataset.view==='work'));
+ // 首頁：封面往下捲動是作品列表，再往下是規劃流程（和獨立頁共用同一份內容）
+ rewind();
+ views.forEach(e=>e.hidden=e.dataset.view!==v&&!(v==='home'&&['work','process'].includes(e.dataset.view)));
  document.querySelectorAll('aside nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+(k>=0||v==='home'?'work':v);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(!first){scrollTo(0,history.state?.y||0);if(v!=='home')$('main').focus({preventScroll:true})}
 };
