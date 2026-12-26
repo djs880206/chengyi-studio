@@ -138,8 +138,10 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
 .info{margin-top:40px;border-top:1px solid var(--line)}
 .info div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
 .info dd{font-size:16px}
-.list{list-style:none;padding:0;margin:32px 0 56px;display:grid;grid-template-columns:1fr 1fr;gap:32px 6vw}
-.list p{color:var(--soft)}
+.steps{list-style:none;counter-reset:step;padding:0;margin:32px 0 64px;max-width:900px;border-top:1px solid var(--line)}
+.steps>li{counter-increment:step;display:grid;grid-template-columns:4em minmax(0,1fr) minmax(0,1.7fr);gap:4px 24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
+.steps>li::before{content:counter(step,decimal-leading-zero);font-size:15px;letter-spacing:.1em;color:var(--orange)}
+.steps ul{list-style:none;margin:0;padding:0;color:var(--soft)}
 .start{background:#efe6de;padding:clamp(24px,4vw,48px);display:grid;gap:18px;justify-items:start}
 .start p{max-width:36em}
 @media(max-width:820px){
@@ -153,7 +155,8 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
  .grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:620px){
- .grid,.list{grid-template-columns:minmax(0,1fr)}
+ .steps>li{grid-template-columns:3em minmax(0,1fr);padding:20px 0}.steps ul{grid-column:2}
+ .grid{grid-template-columns:minmax(0,1fr)}
  nav{margin:6px 0 0;width:100%}
  nav{justify-content:space-between;gap:0 8px}
  nav a{font-size:min(12px,3.1vw)}nav [lang=en]{letter-spacing:.1em;margin-right:-.1em}nav small{font-size:14px}
@@ -172,13 +175,13 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
 
 <dialog class="menu" id="menu" aria-label="選單">
  <button class="bars" id="close" aria-label="關閉選單"><i></i><i></i></button>
- <nav aria-label="主選單"><a href="#work"><span lang="en">Works</span><small><span>作品</span></small></a><a href="#about"><span lang="en">About</span><small><span>關於</span></small></a><a href="#service"><span lang="en">Services</span><small><span>服務</span></small></a><a href="#contact"><span lang="en">Contact</span><small><span>聯絡</span></small></a><a href="https://djs880206.github.io/chengyi-consult/"><span lang="en">Booking</span><small><span>預約諮詢</span></small></a></nav>
+ <nav aria-label="主選單"><a href="#work"><span lang="en">Works</span><small><span>作品</span></small></a><a href="#about"><span lang="en">About</span><small><span>關於</span></small></a><a href="#process"><span lang="en">Process</span><small><span>規劃流程</span></small></a><a href="#contact"><span lang="en">Contact</span><small><span>聯絡</span></small></a><a href="https://djs880206.github.io/chengyi-consult/"><span lang="en">Booking</span><small><span>預約諮詢</span></small></a></nav>
 </dialog>
 
 <div id="site">
  <aside>
   <a class="brand" href="#home"><img src="assets/logo.png" width="720" height="690" alt="成懿制所，回到封面"></a>
-  <nav aria-label="主選單"><a href="#work"><span lang="en">Works</span><small><span>作品</span></small></a><a href="#about"><span lang="en">About</span><small><span>關於</span></small></a><a href="#service"><span lang="en">Services</span><small><span>服務</span></small></a><a href="#contact"><span lang="en">Contact</span><small><span>聯絡</span></small></a><a href="https://djs880206.github.io/chengyi-consult/"><span lang="en">Booking</span><small><span>預約諮詢</span></small></a></nav>
+  <nav aria-label="主選單"><a href="#work"><span lang="en">Works</span><small><span>作品</span></small></a><a href="#about"><span lang="en">About</span><small><span>關於</span></small></a><a href="#process"><span lang="en">Process</span><small><span>規劃流程</span></small></a><a href="#contact"><span lang="en">Contact</span><small><span>聯絡</span></small></a><a href="https://djs880206.github.io/chengyi-consult/"><span lang="en">Booking</span><small><span>預約諮詢</span></small></a></nav>
   <a class="ig" lang="en" href="https://www.instagram.com/c.y__interior_design/">Instagram</a>
  </aside>
  <main id="main" tabindex="-1">
@@ -196,16 +199,16 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
     <dl class="info"><div><dt>專業證照</dt><dd>專業設計技術人員<br>建築物室內裝修工程管理乙級</dd></div><div><dt>服務地區</dt><dd>台南、高雄、屏東</dd></div><div><dt>統一編號</dt><dd>60471710</dd></div></dl>
    </div><div class="pic tall"><img src="assets/work/a05.jpg" width="1800" height="1200" alt="玄關旁的立體木格柵牆"></div></div>
   </section>
-  <section data-view="service" hidden>
-   <h1><span lang="en">Services</span><small>服務</small></h1><p class="lede" style="margin-top:16px">從預售屋到老屋，住家到店面</p>
-   <ul class="list">
-    <li><h3>居家設計</h3><p>整體住宅的格局、收納與風格規劃</p></li>
-    <li><h3>商業空間</h3><p>把品牌精神轉化成店面與辦公場域</p></li>
-    <li><h3>預售屋客變規劃</h3><p>交屋前先調整隔間與水電位置</p></li>
-    <li><h3>舊屋翻新</h3><p>重新整理中古屋與老屋的使用機能</p></li>
-    <li><h3>局部裝修</h3><p>只改造最需要改變的那個空間</p></li>
-    <li><h3>系統規劃</h3><p>以系統櫃整合收納與日常動線</p></li>
-   </ul>
+  <section data-view="process" hidden>
+   <h1><span lang="en">Process</span><small>規劃流程</small></h1>
+   <ol class="steps">
+    <li><h3>諮詢討論</h3><ul><li>填寫預約諮詢表單</li><li>線上或公司初步設計討論</li><li>說明規劃流程與收費方式</li></ul></li>
+    <li><h3>到府丈量</h3><ul><li>紀錄現況與了解施工規範</li><li>兩週內完成平面配置圖，進入提案</li><li>需支付提案費（提供丈量圖面）</li></ul></li>
+    <li><h3>提案簡報</h3><ul><li>解說平面規劃</li><li>風格示意圖確認</li><li>初步報價</li><li>有共識後簽訂裝修委任合約</li></ul></li>
+    <li><h3>圖面繪製</h3><ul><li>3D 模型示意圖</li><li>預計 2–3 週作業時間（依坪數大小與風格調整時間）</li><li>建材討論與材質定案</li></ul></li>
+    <li><h3>工程估價</h3><ul><li>明細報價與工程進度表</li><li>定案後作業時間約 2–3 週</li><li>簽訂工程合約並支付頭款</li><li>繪製施工圖</li></ul></li>
+    <li><h3>工程進行</h3><ul><li>開工前檢查公設與屋內現況</li><li>與各工種確認細節</li><li>回報工程進度與現況</li><li>完工驗收</li></ul></li>
+   </ol>
    <div class="start"><h2>從一份問卷開始</h2><p>告訴我們空間狀態、坪數、喜好的風格與預算，並選擇方便聯繫的時段，我們會用心閱讀，再與您聯繫。</p><a class="enter" href="https://djs880206.github.io/chengyi-consult/">填寫預約諮詢表</a></div>
   </section>
   <section data-view="contact" hidden>
@@ -254,7 +257,8 @@ if(matchMedia('(hover:none)').matches){
 }
 const views=[...document.querySelectorAll('[data-view]')],names=views.map(v=>v.dataset.view);
 const show=first=>{
- const h=location.hash.slice(1),k=works.findIndex(w=>w.id===h),v=k>=0?'project':names.includes(h)&&h!=='project'?h:'home';
+ const h=location.hash.slice(1).replace(/^service$/,'process'), // 舊的服務頁網址轉到規劃流程
+  k=works.findIndex(w=>w.id===h),v=k>=0?'project':names.includes(h)&&h!=='project'?h:'home';
  if(k>=0){const w=works[k],p=works[(k+works.length-1)%works.length],q=works[(k+1)%works.length];
   $('project').innerHTML=pic(w,1)+`<div class="facts"><div><h1>${w.n}</h1><p class="lede">${w.p}</p></div><p>${w.d}</p></div><div class="shots">`+[2,3,4,5,6,7,8,9,10].map(i=>pic(w,i,i>4)).join('')+`</div><div class="pair"><a href="#${p.id}">上一件：${p.n}</a><a href="#${q.id}">下一件：${q.n}</a></div>`}
  // 首頁：封面往下捲動就是作品列表
