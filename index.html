@@ -71,15 +71,15 @@ nav{display:grid;gap:16px;margin-top:44px}
 nav a{justify-self:start;min-height:44px;display:flex;flex-direction:column;justify-content:center;text-decoration:none;font-size:15px;line-height:1.4}
 nav small{align-self:flex-end;font-size:15px;line-height:1.3;color:var(--soft)}
 nav a:hover small,nav a[aria-current] small{color:inherit}
-/* 選單中文與作品名稱共用的浮現方式：外框的遮罩固定不動，--line 是隱形界線（約在文字定位點的正中間，柔邊各 25%）。
+/* 選單中文與作品名稱共用的浮現方式：外框的遮罩固定不動，--cross 是隱形界線（約在文字定位點的正中間，柔邊各 25%）。
    字由左往右滑，穿過界線才慢慢清楚；快到定位時界線往左退開，整個字變成實心。
    選單中文平常隱藏，滑鼠移入才出現；觸控裝置沒有滑鼠，中文一直顯示 */
-@property --line{syntax:"<percentage>";inherits:false;initial-value:-30%}
+@property --cross{syntax:"<percentage>";inherits:false;initial-value:-30%}
 nav small span{display:block}
 @media(hover:hover){
- nav small{width:max-content;--line:45%;overflow:hidden;opacity:0;-webkit-mask:linear-gradient(90deg,transparent calc(var(--line) - 25%),#000 calc(var(--line) + 25%));mask:linear-gradient(90deg,transparent calc(var(--line) - 25%),#000 calc(var(--line) + 25%));transition:opacity .25s,--line 0s .25s}
+ nav small{width:max-content;--cross:45%;overflow:hidden;opacity:0;-webkit-mask:linear-gradient(90deg,transparent calc(var(--cross) - 25%),#000 calc(var(--cross) + 25%));mask:linear-gradient(90deg,transparent calc(var(--cross) - 25%),#000 calc(var(--cross) + 25%));transition:opacity .25s,--cross 0s .25s}
  nav small span{transform:translateX(-100%);transition:transform 0s .25s}
- nav a:is(:hover,:focus-visible) small{--line:-30%;opacity:1;transition:opacity .15s,--line .55s .65s ease-in-out}
+ nav a:is(:hover,:focus-visible) small{--cross:-30%;opacity:1;transition:opacity .15s,--cross .55s .65s ease-in-out}
  nav a:is(:hover,:focus-visible) small span{transform:none;transition:transform 1.2s cubic-bezier(.35,.35,.4,1)}
 }
 nav a:hover,nav a[aria-current]{color:var(--orange)}
@@ -104,14 +104,14 @@ a:hover .pic>img{transform:scale(1.025)}
    .gate 是兩行共用的外框，兩行字當成一組穿過同一條界線（說明見選單） */
 .grid .pic::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 48% 42% at 50% 50%,rgb(24 16 10/.5),transparent),linear-gradient(rgb(24 16 10/.3),rgb(24 16 10/.36) 50%,rgb(24 16 10/.58));opacity:0;transition:opacity .5s}
 .name{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;text-shadow:0 1px 4px rgb(30 20 12/.6)}
-.gate{padding:8px;--line:45%;overflow:hidden;opacity:0;-webkit-mask:linear-gradient(90deg,transparent calc(var(--line) - 25%),#000 calc(var(--line) + 25%));mask:linear-gradient(90deg,transparent calc(var(--line) - 25%),#000 calc(var(--line) + 25%));transition:opacity .25s,--line 0s .25s}
+.gate{padding:8px;--cross:45%;overflow:hidden;opacity:0;-webkit-mask:linear-gradient(90deg,transparent calc(var(--cross) - 25%),#000 calc(var(--cross) + 25%));mask:linear-gradient(90deg,transparent calc(var(--cross) - 25%),#000 calc(var(--cross) + 25%));transition:opacity .25s,--cross 0s .25s}
 .run{display:grid;justify-items:center;gap:8px;transform:translateX(calc(-100% - 8px));transition:transform 0s .25s}
 .grid a:is(.on,:focus-visible) .pic::after{opacity:1}
-.grid a:is(.on,:focus-visible) .gate{--line:-30%;opacity:1;transition:opacity .15s,--line .55s .65s ease-in-out}
+.grid a:is(.on,:focus-visible) .gate{--cross:-30%;opacity:1;transition:opacity .15s,--cross .55s .65s ease-in-out}
 .grid a:is(.on,:focus-visible) .run{transform:none;transition:transform 1.2s cubic-bezier(.35,.35,.4,1)}
 @media(hover:hover){
  .grid a:hover .pic::after{opacity:1}
- .grid a:hover .gate{--line:-30%;opacity:1;transition:opacity .15s,--line .55s .65s ease-in-out}
+ .grid a:hover .gate{--cross:-30%;opacity:1;transition:opacity .15s,--cross .55s .65s ease-in-out}
  .grid a:hover .run{transform:none;transition:transform 1.2s cubic-bezier(.35,.35,.4,1)}
 }
 .grid h2{font-size:22px;line-height:1.3;letter-spacing:.14em;padding-left:.14em}
@@ -138,9 +138,19 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
 .info{margin-top:40px;border-top:1px solid var(--line)}
 .info div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
 .info dd{font-size:16px}
-.steps{list-style:none;counter-reset:step;padding:0;margin:32px 0 64px;max-width:900px;border-top:1px solid var(--line)}
-.steps>li{counter-increment:step;display:grid;grid-template-columns:4em minmax(0,1fr) minmax(0,1.7fr);gap:4px 24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
-.steps>li::before{content:counter(step,decimal-leading-zero);font-size:15px;letter-spacing:.1em;color:var(--orange)}
+/* 規劃流程：中間一條主橫線，步驟一到三在上、四到六在下（用 order 排，手機單欄也適用）。
+   打開頁面時主橫線就是固定不動的界線（柔邊寬 --gap，和靜止時文字到線的距離相同）：
+   上半部從線往上滑出、下半部往下滑出，穿過柔邊才慢慢清楚；進到畫面裡（程式加 .in）才開始 */
+.steps{--gap:64px;list-style:none;counter-reset:step;padding:0;margin:48px 0 88px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4vw}
+.steps::before{content:"";order:1;grid-column:1/-1;height:1px;background:var(--orange);animation:draw .9s cubic-bezier(.35,.35,.4,1) both}
+@keyframes draw{from{transform:scaleX(0)}}
+.steps>li{counter-increment:step;display:grid;overflow:hidden;--away:calc(100% + var(--gap));padding-bottom:var(--gap);--m:linear-gradient(to top,transparent,#000 var(--gap));-webkit-mask:var(--m);mask:var(--m)}
+.steps>li:nth-child(n+4){order:2;--away:calc(-100% - var(--gap));--m:linear-gradient(transparent,#000 var(--gap));padding:var(--gap) 0 0}
+.steps>li>div{animation:rise 1.8s .4s cubic-bezier(.3,.3,.35,1) both paused}
+.steps>.in>div{animation-play-state:running}
+@keyframes rise{from{transform:translateY(var(--away))}}
+.steps h3{font-size:22px;width:fit-content;padding-bottom:10px;border-bottom:1px solid var(--soft);margin:0 0 14px}
+.steps h3::before{content:counter(step,cjk-decimal);margin-right:.7em;color:var(--orange)}
 .steps ul{list-style:none;margin:0;padding:0;color:var(--soft)}
 .start{background:#efe6de;padding:clamp(24px,4vw,48px);display:grid;gap:18px;justify-items:start}
 .start p{max-width:36em}
@@ -155,7 +165,7 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
  .grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:620px){
- .steps>li{grid-template-columns:3em minmax(0,1fr);padding:20px 0}.steps ul{grid-column:2}
+ .steps{--gap:44px;grid-template-columns:minmax(0,1fr);margin:32px 0 56px}
  .grid{grid-template-columns:minmax(0,1fr)}
  nav{margin:6px 0 0;width:100%}
  nav{justify-content:space-between;gap:0 8px}
@@ -164,7 +174,7 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
  .cover .bars{left:4px;top:2px}.menu nav [lang=en]{letter-spacing:.2em;margin-right:-.2em}.menu{padding:2px 4px clamp(32px,100vh - 460px,200px)}.menu nav{margin-left:16px}
  .title{flex:1;display:grid;place-content:center}
 }
-@media(prefers-reduced-motion:reduce){.pic>img,.pic::after,.gate,.run,.bars i,nav a small,nav a small span{transition:none!important}.menu[open],.slogan{animation:none}}
+@media(prefers-reduced-motion:reduce){.pic>img,.pic::after,.gate,.run,.bars i,nav a small,nav a small span{transition:none!important}.menu[open],.slogan,.steps::before,.steps>li>div{animation:none}}
 </style>
 </head>
 <body>
@@ -202,12 +212,12 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
   <section data-view="process" hidden>
    <h1><span lang="en">Process</span><small>規劃流程</small></h1>
    <ol class="steps">
-    <li><h3>諮詢討論</h3><ul><li>填寫預約諮詢表單</li><li>線上或公司初步設計討論</li><li>說明規劃流程與收費方式</li></ul></li>
-    <li><h3>到府丈量</h3><ul><li>紀錄現況與了解施工規範</li><li>兩週內完成平面配置圖，進入提案</li><li>需支付提案費（提供丈量圖面）</li></ul></li>
-    <li><h3>提案簡報</h3><ul><li>解說平面規劃</li><li>風格示意圖確認</li><li>初步報價</li><li>有共識後簽訂裝修委任合約</li></ul></li>
-    <li><h3>圖面繪製</h3><ul><li>3D 模型示意圖</li><li>預計 2–3 週作業時間（依坪數大小與風格調整時間）</li><li>建材討論與材質定案</li></ul></li>
-    <li><h3>工程估價</h3><ul><li>明細報價與工程進度表</li><li>定案後作業時間約 2–3 週</li><li>簽訂工程合約並支付頭款</li><li>繪製施工圖</li></ul></li>
-    <li><h3>工程進行</h3><ul><li>開工前檢查公設與屋內現況</li><li>與各工種確認細節</li><li>回報工程進度與現況</li><li>完工驗收</li></ul></li>
+    <li><div><h3>諮詢討論</h3><ul><li>填寫預約諮詢表單</li><li>線上或公司初步設計討論</li><li>說明規劃流程與收費方式</li></ul></div></li>
+    <li><div><h3>到府丈量</h3><ul><li>紀錄現況與了解施工規範</li><li>兩週內完成平面配置圖，進入提案</li><li>需支付提案費（提供丈量圖面）</li></ul></div></li>
+    <li><div><h3>提案簡報</h3><ul><li>解說平面規劃</li><li>風格示意圖確認</li><li>初步報價</li><li>有共識後簽訂裝修委任合約</li></ul></div></li>
+    <li><div><h3>圖面繪製</h3><ul><li>3D 模型示意圖</li><li>預計 2–3 週作業時間<span style="display:inline-block">（依坪數大小與風格調整時間）</span></li><li>建材討論與材質定案</li></ul></div></li>
+    <li><div><h3>工程估價</h3><ul><li>明細報價與工程進度表</li><li>定案後作業時間約 2–3 週</li><li>簽訂工程合約並支付頭款</li><li>繪製施工圖</li></ul></div></li>
+    <li><div><h3>工程進行</h3><ul><li>開工前檢查公設與屋內現況</li><li>與各工種確認細節</li><li>回報工程進度與現況</li><li>完工驗收</li></ul></div></li>
    </ol>
    <div class="start"><h2>從一份問卷開始</h2><p>告訴我們空間狀態、坪數、喜好的風格與預算，並選擇方便聯繫的時段，我們會用心閱讀，再與您聯繫。</p><a class="enter" href="https://djs880206.github.io/chengyi-consult/">填寫預約諮詢表</a></div>
   </section>
@@ -255,6 +265,9 @@ if(matchMedia('(hover:none)').matches){
  const middle=new IntersectionObserver(list=>list.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-49% 0px -49% 0px'});
  cards.forEach(a=>middle.observe(a));
 }
+// 規劃流程的步驟進到畫面裡才浮現；離開頁面後重置，下次打開會重播
+const steps=new IntersectionObserver(list=>list.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)));
+document.querySelectorAll('.steps>li').forEach(li=>steps.observe(li));
 const views=[...document.querySelectorAll('[data-view]')],names=views.map(v=>v.dataset.view);
 const show=first=>{
  const h=location.hash.slice(1).replace(/^service$/,'process'), // 舊的服務頁網址轉到規劃流程
