@@ -141,14 +141,19 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
    打開頁面時主橫線就是固定不動的界線（柔邊寬 --soft-edge，滑動時較寬，停下時縮到文字到線的距離 --gap，字才會完整清楚）：
    上半部從線往上滑出、下半部往下滑出，穿過柔邊才慢慢清楚；進到畫面裡（程式加 .in）才開始 */
 @property --soft-edge{syntax:"<length>";inherits:false;initial-value:0px}
-.steps{--gap:24px;list-style:none;counter-reset:step;padding:0;margin:48px 0 88px;display:grid;--col:minmax(0,clamp(356px,24vw,440px));grid-template-columns:minmax(0,1fr) var(--col) var(--col) minmax(0,250px) minmax(0,1fr);gap:0 24px}
+.steps{--gap:34px;--seal:52px;--wait:1.2s;list-style:none;counter-reset:step;padding:0;margin:48px 0 88px;display:grid;--col:minmax(0,clamp(356px,24vw,440px));grid-template-columns:minmax(0,1fr) var(--col) var(--col) minmax(0,250px) minmax(0,1fr);gap:0 24px}
 /* 三欄置中，左右各留一欄空白；主橫線橫跨全部 */
 .steps>li:nth-child(3n+1){grid-column:2}.steps>li:nth-child(3n+2){grid-column:3}.steps>li:nth-child(3n){grid-column:4}
-.steps::before{content:"";order:1;grid-column:1/-1;height:1px;background:var(--orange);animation:draw .9s cubic-bezier(.35,.35,.4,1) both}
-@keyframes draw{from{transform:scaleX(0)}}
-.steps>li{counter-increment:step;display:grid;overflow:hidden;--away:calc(100% + var(--gap));padding-bottom:var(--gap);--soft-edge:var(--gap);--m:linear-gradient(to top,transparent,#000 var(--soft-edge));-webkit-mask:var(--m);mask:var(--m);animation:settle 1.8s .4s both paused}
-.steps>li:nth-child(n+4){order:2;--away:calc(-100% - var(--gap));--m:linear-gradient(transparent,#000 var(--soft-edge));padding:var(--gap) 0 0}
-.steps>li>div{animation:rise 1.8s .4s cubic-bezier(.3,.3,.35,1) both paused}
+/* 圓章在主線正中央：圓章先出現，線再從左右兩側延伸，然後步驟才滑出（--wait） */
+.steps::before,.steps::after{content:"";grid-row:2;grid-column:1/-1;--hole:calc(var(--seal)/2 + 10px)}
+.steps::before{height:1px;background:linear-gradient(90deg,#ee7843 calc(50% - var(--hole)),transparent 0 calc(50% + var(--hole)),#ee7843 0);animation:draw .9s .7s cubic-bezier(.35,.35,.4,1) both paused}
+.steps::after{place-self:center;width:var(--seal);height:var(--seal);margin:calc(var(--seal)/-2) 0;background:#fff url(assets/mark.png) center/contain no-repeat;border-radius:50%;animation:seal .8s ease-out both paused}
+.steps:has(>li:nth-child(4).in)::before,.steps:has(>li:nth-child(4).in)::after{animation-play-state:running}
+@keyframes draw{from{clip-path:inset(0 calc(50% - var(--hole)))}to{clip-path:inset(0)}}
+@keyframes seal{from{opacity:0;transform:scale(.85)}}
+.steps>li{counter-increment:step;display:grid;overflow:hidden;--away:calc(100% + var(--gap));padding-bottom:var(--gap);--soft-edge:var(--gap);--m:linear-gradient(to top,transparent,#000 var(--soft-edge));-webkit-mask:var(--m);mask:var(--m);animation:settle 1.8s var(--wait) both paused}
+.steps>li:nth-child(n+4){--away:calc(-100% - var(--gap));--m:linear-gradient(transparent,#000 var(--soft-edge));padding:var(--gap) 0 0}
+.steps>li>div{animation:rise 1.8s var(--wait) cubic-bezier(.3,.3,.35,1) both paused}
 .steps>.in,.steps>.in>div{animation-play-state:running}
 @keyframes settle{from,45%{--soft-edge:72px}}
 @keyframes rise{from{transform:translateY(var(--away))}}
@@ -169,7 +174,7 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
  .grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:620px){
- .steps>li:nth-child(n){grid-column:1}.steps>li:nth-child(3),.steps>li:nth-child(4){--gap:26px}.steps{--gap:44px;grid-template-columns:minmax(0,1fr);margin:32px 0 56px}
+ .steps>li:nth-child(n){grid-column:1}.steps>li:nth-child(3),.steps>li:nth-child(4){--gap:42px}.steps>li:nth-child(4){--wait:1.2s}.steps::before,.steps::after{grid-row:4}.steps{--gap:44px;--wait:.4s;grid-template-columns:minmax(0,1fr);margin:32px 0 56px}
  .grid{grid-template-columns:minmax(0,1fr)}
  nav{margin:6px 0 0;width:100%}
  nav{justify-content:space-between;gap:0 8px}
@@ -179,7 +184,7 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
  .title{flex:1;display:grid;place-content:center}
  .slogan{text-shadow:0 0 2px rgb(36 24 16/.75),0 0 6px rgb(36 24 16/.75),0 0 14px rgb(36 24 16/.7),0 0 26px rgb(36 24 16/.6)}
 }
-@media(prefers-reduced-motion:reduce){.pic>img,.pic::after,.gate,.run,.bars i,nav a small,nav a small span{transition:none!important}.menu[open],.slogan,.steps::before,.steps>li,.steps>li>div{animation:none}}
+@media(prefers-reduced-motion:reduce){.pic>img,.pic::after,.gate,.run,.bars i,nav a small,nav a small span{transition:none!important}.menu[open],.slogan,.steps::before,.steps::after,.steps>li,.steps>li>div{animation:none}}
 </style>
 </head>
 <body>
