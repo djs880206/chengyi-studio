@@ -38,12 +38,13 @@ p,dl,dd{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
 .bars:hover{color:var(--orange)}
 .cover .bars{position:absolute;left:20px;top:20px;color:#fff;filter:drop-shadow(0 1px 3px rgb(40 24 12/.7))}
 .cover .bars:hover i:nth-child(2){transform:translateX(5px)}
-.menu{position:fixed;inset:0 auto 0 0;margin:0;width:min(320px,84vw);height:100%;max-height:none;padding:20px;border:0;background:#fff;color:var(--ink)}
+.menu{position:fixed;inset:0 auto 0 0;margin:0;width:min(320px,84vw);height:max-content;max-height:100%;padding:20px 20px 32px;border:0;background:rgb(128 128 128/.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-shadow:0 1px 3px rgb(40 24 12/.5)}
 .menu[open]{animation:slide .35s cubic-bezier(.2,.7,.2,1)}
 .menu::backdrop{background:rgb(40 28 20/.4)}
 .menu .bars i:first-child{transform:translateY(5px) rotate(45deg)}.menu .bars i:last-child{transform:translateY(-5px) rotate(-45deg)}
 .menu nav{display:grid;gap:22px;width:auto;margin:28px 0 0 20px}
-.menu nav a{font-size:26px;justify-self:start}.menu nav small{font-size:15px}
+.menu nav a{font-size:26px;justify-self:start}.menu nav a small,.menu nav a:hover small{font-size:15px;color:#fff}
+.menu .bars:hover,.menu nav a:hover{color:#ffbf98}
 @keyframes slide{from{transform:translateX(-100%)}}
 .title{padding:20px;text-align:center}
 .title h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -63,7 +64,7 @@ nav a:hover small,nav a[aria-current] small{color:inherit}
 /* 中文平常隱藏，滑鼠移到選單時由左滑到定位；滑動中左半邊半透明，到定位才變成不透明。觸控裝置沒有滑鼠，中文一直顯示 */
 @property --left{syntax:"<number>";inherits:false;initial-value:1}
 @media(hover:hover){
- nav small{--left:.25;width:max-content;opacity:0;transform:translateX(-36px);-webkit-mask:linear-gradient(90deg,rgb(0 0 0/var(--left)) 45%,#000 60%);mask:linear-gradient(90deg,rgb(0 0 0/var(--left)) 45%,#000 60%);transition:opacity .2s,transform 0s .2s,--left 0s .2s}
+ nav small{--left:.08;width:max-content;opacity:0;transform:translateX(-36px);-webkit-mask:linear-gradient(90deg,rgb(0 0 0/var(--left)) 5%,#000 65%);mask:linear-gradient(90deg,rgb(0 0 0/var(--left)) 5%,#000 65%);transition:opacity .2s,transform 0s .2s,--left 0s .2s}
  nav a:hover small,nav a:focus-visible small{--left:1;opacity:1;transform:none;transition:opacity .15s,transform .7s cubic-bezier(.3,.4,.4,1),--left .3s .7s}
 }
 nav a:hover,nav a[aria-current]{color:var(--orange)}
@@ -125,7 +126,7 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
  nav{justify-content:space-between;gap:0 8px}
  nav a{font-size:min(17px,4.3vw)}
  .cover{flex:0 1 auto;aspect-ratio:4/5}
- .cover .bars{left:4px;top:2px}.menu{padding:2px 4px}.menu nav{margin-left:16px}
+ .cover .bars{left:4px;top:2px}.menu{padding:2px 4px 28px}.menu nav{margin-left:16px}
  .title{flex:1;display:grid;place-content:center}
 }
 @media(prefers-reduced-motion:reduce){.pic>img,.bars i,nav a small{transition:none!important}.menu[open]{animation:none}}
