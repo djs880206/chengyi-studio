@@ -69,7 +69,6 @@ aside{position:sticky;top:0;height:100vh;padding:44px 20px 32px 40px;display:fle
 nav{display:grid;gap:16px;margin-top:44px}
 nav a{justify-self:start;min-height:44px;display:flex;flex-direction:column;justify-content:center;text-decoration:none;font-size:15px;line-height:1.4}
 nav small{align-self:flex-end;font-size:15px;line-height:1.3;color:var(--soft)}
-nav a:hover small,nav a[aria-current] small{color:inherit}
 /* 選單中文與作品名稱共用的浮現方式：外框的遮罩固定不動，--cross 是隱形界線（約在文字定位點的正中間，柔邊各 25%）。
    字由左往右滑，穿過界線才慢慢清楚；快到定位時界線往左退開，整個字變成實心。
    選單中文平常隱藏，滑鼠移入才出現；觸控裝置沒有滑鼠，中文一直顯示 */
@@ -81,7 +80,9 @@ nav small span{display:block}
  nav a:is(:hover,:focus-visible) small{--cross:-30%;opacity:1;transition:opacity .15s,--cross .55s .65s ease-in-out}
  nav a:is(:hover,:focus-visible) small span{transform:none;transition:transform 1.2s cubic-bezier(.35,.35,.4,1)}
 }
-nav a:hover,nav a[aria-current]{color:var(--orange)}
+/* 只有目前所在的分頁有顏色，其他一直是淡色（滑鼠移入也不變） */
+aside nav a{color:#aaa099;transition:color .3s}aside nav a small{color:inherit}
+aside nav a[aria-current]{color:var(--orange)}
 aside .ig{margin-top:auto;font-size:12px;color:var(--soft)}
 main:focus,main:focus-visible{outline:none}
 main{padding:44px 40px 72px 12px;min-height:100vh}
@@ -151,13 +152,11 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
 .steps::before,.steps::after{content:"";grid-row:2;grid-column:1/-1;--hole:calc(var(--seal)/2 + 10px)}
 .steps::before{height:1px;background:linear-gradient(90deg,#ee7843 calc(50% - var(--hole)),transparent 0 calc(50% + var(--hole)),#ee7843 0);animation:draw .9s .7s cubic-bezier(.35,.35,.4,1) both paused}
 .steps::after{place-self:center;width:var(--seal);height:var(--seal);margin:calc(var(--seal)/-2) 0;background:#fff url(assets/mark.png) center/contain no-repeat;border-radius:50%;animation:seal .8s ease-out both paused}
-.steps:has(>li:nth-child(4).in)::before,.steps:has(>li:nth-child(4).in)::after{animation-play-state:running}
 @keyframes draw{from{clip-path:inset(0 calc(50% - var(--hole)))}to{clip-path:inset(0)}}
 @keyframes seal{from{opacity:0;transform:scale(.85)}}
 .steps>li{counter-increment:step;display:grid;overflow:hidden;--away:calc(100% + var(--gap));padding-bottom:var(--gap);--soft-edge:var(--gap);--m:linear-gradient(to top,transparent,#000 var(--soft-edge));-webkit-mask:var(--m);mask:var(--m);animation:settle 1.8s var(--wait) both paused}
 .steps>li:nth-child(n+4){--away:calc(-100% - var(--gap));--m:linear-gradient(transparent,#000 var(--soft-edge));padding:var(--gap) 0 0}
 .steps>li>div{animation:rise 1.8s var(--wait) cubic-bezier(.3,.3,.35,1) both paused}
-.steps>.in,.steps>.in>div{animation-play-state:running}
 @keyframes settle{from,45%{--soft-edge:72px}}
 @keyframes rise{from{transform:translateY(var(--away))}}
 .steps h3{font-size:22px;width:250px;max-width:100%;padding-bottom:10px;border-bottom:1px solid var(--soft);margin:0 0 14px}
@@ -278,15 +277,41 @@ if(matchMedia('(hover:none)').matches){
  const middle=new IntersectionObserver(list=>list.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-49% 0px -49% 0px'});
  cards.forEach(a=>middle.observe(a));
 }
-// 規劃流程：電腦版等主線捲進畫面才六個步驟一起播放；手機版（直排）各步驟進到畫面才浮現
-const steps=[...document.querySelectorAll('.steps>li')],stacked=matchMedia('(max-width:620px)');
-const reveal=new IntersectionObserver(list=>list.forEach(e=>{
- if(!e.isIntersecting)return;
- if(stacked.matches)e.target.classList.add('in');
- else if(e.target===steps[3])steps.forEach(li=>li.classList.add('in'));
-}),{rootMargin:'0px 0px -8% 0px'});
-// 換頁時重置，下次捲到或打開會重播
-const rewind=()=>{$('process-view').hidden=true;$('process-view').offsetWidth;steps.forEach(li=>{li.classList.remove('in');reveal.unobserve(li);reveal.observe(li)})};
+// 規劃流程的動畫（CSS 只定義、先暫停，由這裡播放）：往下捲到就展開，首頁往上捲離開時倒著播收起
+// 電腦版六個步驟和主線是一組；手機版（直排）每個步驟各自一組，圓章和主線跟著第四步
+const list=document.querySelector('.steps'),steps=[...list.children],stacked=matchMedia('(max-width:620px)');
+let groups=[],lastY=0,page;
+// 選單標出目前所在的分頁；首頁依捲到的區塊標作品或規劃流程
+const mark=()=>{
+ const low=page==='home'&&($('process-view').getBoundingClientRect().top<innerHeight/2||innerHeight+scrollY>=document.documentElement.scrollHeight-4);
+ const now='#'+(page==='home'?low?'process':'work':page);
+ document.querySelectorAll('aside nav a').forEach(a=>a.getAttribute('href')===now?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+};
+const rewind=()=>{
+ $('process-view').hidden=true;$('process-view').offsetWidth; // 隱藏一次讓動畫回到開頭
+ groups=(stacked.matches?steps:[steps[3]]).map(li=>({li,open:false}));
+};
+const play=(g,open)=>{
+ g.open=open;
+ const all=list.getAnimations({subtree:true}).filter(({effect:{target:e}})=>!stacked.matches||(e===list?g.li===steps[3]:g.li.contains(e)));
+ const end=Math.max(...all.map(a=>{const c=a.effect.getTiming();return c.delay+c.duration}));
+ // 補齊到同時結束，倒著播時順序才會剛好相反
+ all.forEach(a=>{const c=a.effect.getTiming();a.effect.updateTiming({endDelay:end-c.delay-c.duration});a.updatePlaybackRate(open?1:-1.5);a.play()});
+};
+const reveal=()=>{
+ if($('process-view').hidden)return;
+ const up=scrollY<lastY,home=!$('home-view').hidden,left=document.documentElement.scrollHeight-innerHeight-scrollY;
+ lastY=scrollY;
+ groups.forEach(g=>{
+  const y=g.li.getBoundingClientRect().top;
+  // 往上捲時早一點收，才看得到收起的過程；y-left 是捲到最底時的位置，在那附近不收
+  const open=y<(up&&home?Math.max(innerHeight*.7,y-left+80):innerHeight*.92);
+  if(open!==g.open&&(open||up&&home))play(g,open);
+ });
+};
+addEventListener('scroll',()=>{mark();if(Math.abs(scrollY-lastY)>3)reveal()},{passive:true});
+addEventListener('resize',reveal);
+stacked.addEventListener('change',()=>{const v=$('process-view');if(!v.hidden){rewind();v.hidden=false;reveal()}});
 const views=[...document.querySelectorAll('[data-view]')],names=views.map(v=>v.dataset.view);
 const show=first=>{
  const h=location.hash.slice(1).replace(/^service$/,'process'), // 舊的服務頁網址轉到規劃流程
@@ -296,8 +321,9 @@ const show=first=>{
  // 首頁：封面往下捲動是作品列表，再往下是規劃流程（和獨立頁共用同一份內容）
  rewind();
  views.forEach(e=>e.hidden=e.dataset.view!==v&&!(v==='home'&&['work','process'].includes(e.dataset.view)));
- document.querySelectorAll('aside nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+(k>=0||v==='home'?'work':v);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ page=k>=0?'work':v;
  if(!first){scrollTo(0,history.state?.y||0);if(v!=='home')$('main').focus({preventScroll:true})}
+ lastY=scrollY;reveal();mark();
 };
 const menu=$('menu');
 $('open').addEventListener('click',()=>menu.showModal());
