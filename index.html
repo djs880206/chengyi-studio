@@ -15,15 +15,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
 <style>
-/* 英文與數字用 Cormorant Garamond（字身較小，放大到和中文相稱）；中文用 Noto Serif TC */
-@font-face{font-family:"Cormorant Garamond Site";src:url(assets/fonts/cormorant-garamond.woff2) format("woff2");font-display:swap;size-adjust:118%;unicode-range:U+20-7E,U+B7,U+2013}
+/* 英文與數字用 Inter Light，中文用 Noto Serif TC；英文標題與選單（lang=en）全大寫、寬字距 */
+@font-face{font-family:"Inter Site";src:url(assets/fonts/inter-light.woff2) format("woff2");font-display:swap;unicode-range:U+20-7E,U+B7,U+2013}
 :root{color-scheme:light;--ink:#33281f;--soft:#6d5d53;--line:#e4dcd5;--orange:#c9541f}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.8 "Cormorant Garamond Site","Noto Serif TC","Songti TC","PMingLiU",serif;overflow-x:clip;font-variant-numeric:lining-nums}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.8 "Inter Site","Noto Serif TC","Songti TC","PMingLiU",serif;overflow-x:clip}
+[lang=en]{text-transform:uppercase;letter-spacing:.2em;margin-right:-.2em}
 h1,h2,h3{font-weight:400;margin:0;line-height:1.4;text-wrap:balance}
 h1{font-size:32px}h2{font-size:22px}h3{font-size:19px}
-main h1{line-height:1.2}h1 small{display:block;font-size:15px;line-height:1.3;color:var(--soft)}
+main h1{line-height:1.2}h1 [lang=en]{font-size:26px}h1 small{display:block;font-size:15px;line-height:1.3;color:var(--soft)}
 p,dl,dd{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 :focus:not(:focus-visible){outline:0}
@@ -47,7 +48,7 @@ p,dl,dd{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
 .menu::backdrop{background:rgb(40 28 20/.4)}
 .menu .bars i:first-child{transform:translateY(5px) rotate(45deg)}.menu .bars i:last-child{transform:translateY(-5px) rotate(-45deg)}
 .menu nav{display:grid;gap:22px;width:auto;margin:28px 0 0 20px}
-.menu nav a{font-size:26px;justify-self:start}.menu nav a small,.menu nav a:hover small{font-size:18px;color:#fff}
+.menu nav a{font-size:19px;justify-self:start}.menu nav a small,.menu nav a:hover small{font-size:18px;color:#fff}
 .menu .bars:hover,.menu nav a:hover{color:#ffbf98}
 @keyframes slide{from{transform:translateX(-100%)}}
 .title{padding:20px;text-align:center}
@@ -62,7 +63,7 @@ p,dl,dd{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
 aside{position:sticky;top:0;height:100vh;padding:44px 20px 32px 40px;display:flex;flex-direction:column}
 .brand img{width:104px}
 nav{display:grid;gap:16px;margin-top:44px}
-nav a{justify-self:start;min-height:44px;display:flex;flex-direction:column;justify-content:center;text-decoration:none;font-size:20px;line-height:1.2}
+nav a{justify-self:start;min-height:44px;display:flex;flex-direction:column;justify-content:center;text-decoration:none;font-size:15px;line-height:1.4}
 nav small{align-self:flex-end;font-size:15px;line-height:1.3;color:var(--soft)}
 nav a:hover small,nav a[aria-current] small{color:inherit}
 /* 中文平常隱藏，滑鼠移到選單時由左滑到定位；滑動中左半邊半透明，到定位才變成不透明。觸控裝置沒有滑鼠，中文一直顯示 */
@@ -72,7 +73,7 @@ nav a:hover small,nav a[aria-current] small{color:inherit}
  nav a:hover small,nav a:focus-visible small{--left:1;opacity:1;transform:none;transition:opacity .15s,transform .7s cubic-bezier(.3,.4,.4,1),--left .3s .7s}
 }
 nav a:hover,nav a[aria-current]{color:var(--orange)}
-aside .ig{margin-top:auto;font-size:14px;color:var(--soft)}
+aside .ig{margin-top:auto;font-size:12px;color:var(--soft)}
 main:focus,main:focus-visible{outline:none}
 main{padding:44px 40px 72px 12px;min-height:100vh}
 [data-view]:not([data-view=work]):not([data-view=home]){max-width:1308px}
@@ -142,9 +143,9 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
  .grid,.list{grid-template-columns:minmax(0,1fr)}
  nav{margin:6px 0 0;width:100%}
  nav{justify-content:space-between;gap:0 8px}
- nav a{font-size:min(17px,4.3vw)}nav small{font-size:14px}
+ nav a{font-size:min(12px,3.1vw)}nav [lang=en]{letter-spacing:.1em;margin-right:-.1em}nav small{font-size:14px}
  .cover{flex:0 1 auto;aspect-ratio:4/5}
- .cover .bars{left:4px;top:2px}.menu{padding:2px 4px clamp(32px,100vh - 460px,200px)}.menu nav{margin-left:16px}
+ .cover .bars{left:4px;top:2px}.menu nav [lang=en]{letter-spacing:.2em;margin-right:-.2em}.menu{padding:2px 4px clamp(32px,100vh - 460px,200px)}.menu nav{margin-left:16px}
  .title{flex:1;display:grid;place-content:center}
 }
 @media(prefers-reduced-motion:reduce){.pic>img,.pic::after,.name>*,.bars i,nav a small{transition:none!important}.menu[open]{animation:none}}
@@ -165,7 +166,7 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
  <aside>
   <a class="brand" href="#home"><img src="assets/logo.png" width="720" height="690" alt="成懿制所，回到封面"></a>
   <nav aria-label="主選單"><a href="#work"><span lang="en">Works</span><small>作品</small></a><a href="#about"><span lang="en">About</span><small>關於</small></a><a href="#service"><span lang="en">Services</span><small>服務</small></a><a href="#contact"><span lang="en">Contact</span><small>聯絡</small></a><a href="https://djs880206.github.io/chengyi-consult/"><span lang="en">Booking</span><small>預約諮詢</small></a></nav>
-  <a class="ig" href="https://www.instagram.com/c.y__interior_design/">Instagram</a>
+  <a class="ig" lang="en" href="https://www.instagram.com/c.y__interior_design/">Instagram</a>
  </aside>
  <main id="main" tabindex="-1">
   <section data-view="work" hidden>
@@ -196,7 +197,7 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
   </section>
   <section data-view="contact" hidden>
    <div class="two"><div><h1><span lang="en">Contact</span><small>聯絡</small></h1>
-    <dl class="info" style="margin-top:24px"><div><dt>地址</dt><dd><a href="https://www.google.com/maps?cid=12498824630886168721" target="_blank" rel="noopener">高雄市三民區北安街98號</a></dd></div><div><dt>電話</dt><dd><a href="tel:+88673110136">07 311 0136</a></dd></div><div><dt>服務時間</dt><dd>週一至週五 09:00–18:00</dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/c.y__interior_design/">成懿制所</a></dd></div></dl>
+    <dl class="info" style="margin-top:24px"><div><dt>地址</dt><dd><a href="https://www.google.com/maps?cid=12498824630886168721" target="_blank" rel="noopener">高雄市三民區北安街98號</a></dd></div><div><dt>電話</dt><dd><a href="tel:+88673110136">07 311 0136</a></dd></div><div><dt>服務時間</dt><dd>週一至週五 09:00–18:00</dd></div><div><dt><span lang="en" style="font-size:12px;letter-spacing:.1em">Instagram</span></dt><dd><a href="https://www.instagram.com/c.y__interior_design/">成懿制所</a></dd></div></dl>
     <p style="margin:32px 0 18px">想聊聊您的空間，請先填寫預約問卷。</p><a class="enter" href="https://djs880206.github.io/chengyi-consult/">填寫預約諮詢表</a>
    </div><div class="pic"><img src="assets/work/c09.jpg" width="1800" height="1200" alt="木質床頭板與白色收納牆的臥室"></div></div>
   </section>
