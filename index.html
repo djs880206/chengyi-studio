@@ -277,7 +277,7 @@ if(matchMedia('(hover:none)').matches){
  const middle=new IntersectionObserver(list=>list.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-49% 0px -49% 0px'});
  cards.forEach(a=>middle.observe(a));
 }
-// 規劃流程的動畫（CSS 只定義、先暫停，由這裡播放）：往下捲到就展開，首頁往上捲離開時倒著播收起
+// 規劃流程的動畫（CSS 只定義、保持暫停，由這裡推進）：往下捲到就展開，首頁往上捲離開時倒著播收起
 // 電腦版六個步驟和主線是一組；手機版（直排）每個步驟各自一組，圓章和主線跟著第四步
 const list=document.querySelector('.steps'),steps=[...list.children],stacked=matchMedia('(max-width:620px)');
 let groups=[],lastY=0,page;
@@ -289,14 +289,27 @@ const mark=()=>{
 };
 const rewind=()=>{
  $('process-view').hidden=true;$('process-view').offsetWidth; // 隱藏一次讓動畫回到開頭
- groups=(stacked.matches?steps:[steps[3]]).map(li=>({li,open:false}));
+ groups=(stacked.matches?steps:[steps[3]]).map(li=>({li,open:false,t:0}));
+};
+// 每組只有一個時間 t，逐格推進後套到組內所有動畫：展開、收起、中途反向都走同一條路，不會各跑各的
+// （不用 Animation 的負向播放：Chrome 倒播有延遲的位移動畫時，步驟會先瞬間消失再閃回來）
+let frame=0,before;
+const tick=now=>{
+ const dt=Math.max(0,Math.min(now-before,40));before=now;frame=0;
+ groups.forEach(g=>{
+  if(!g.all||g.t===(g.open?g.end:0))return;
+  const t=g.t=Math.max(0,Math.min(g.end,g.t+(g.open?dt:-dt*1.5)));
+  g.all.forEach(a=>a.currentTime=t);
+  frame||=requestAnimationFrame(tick);
+ });
 };
 const play=(g,open)=>{
  g.open=open;
- const all=list.getAnimations({subtree:true}).filter(({effect:{target:e}})=>!stacked.matches||(e===list?g.li===steps[3]:g.li.contains(e)));
- const end=Math.max(...all.map(a=>{const c=a.effect.getTiming();return c.delay+c.duration}));
- // 補齊到同時結束，倒著播時順序才會剛好相反
- all.forEach(a=>{const c=a.effect.getTiming();a.effect.updateTiming({endDelay:end-c.delay-c.duration});a.updatePlaybackRate(open?1:-1.5);a.play()});
+ if(!g.all){
+  g.all=list.getAnimations({subtree:true}).filter(({effect:{target:e}})=>!stacked.matches||(e===list?g.li===steps[3]:g.li.contains(e)));
+  g.end=Math.max(0,...g.all.map(a=>{const c=a.effect.getTiming();return c.delay+c.duration}));
+ }
+ if(!frame){before=performance.now();frame=requestAnimationFrame(tick)}
 };
 const reveal=()=>{
  if($('process-view').hidden)return;
@@ -305,7 +318,7 @@ const reveal=()=>{
  groups.forEach(g=>{
   const y=g.li.getBoundingClientRect().top;
   // 往上捲時早一點收，才看得到收起的過程；y-left 是捲到最底時的位置，在那附近不收
-  const open=y<(up&&home?Math.max(innerHeight*.7,y-left+80):innerHeight*.92);
+  const open=y<(up&&home?Math.max(innerHeight*(stacked.matches?.7:.6),y-left+40):innerHeight*.92);
   if(open!==g.open&&(open||up&&home))play(g,open);
  });
 };
