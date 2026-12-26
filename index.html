@@ -90,17 +90,20 @@ a:hover .pic>img{transform:scale(1.025)}
 /* 捲動時漸顯上浮：.wait 由程式加上與移除 */
 .grid a{transition:opacity .9s ease-out var(--late,0s),translate 1.1s cubic-bezier(.2,.65,.25,1) var(--late,0s)}
 .grid a.wait{opacity:0;translate:0 56px;transition:none}
-/* 名稱在照片正中間，平常隱藏；滑鼠移入（觸控裝置是捲到畫面中間，程式加 .on）時照片變暗，字由左往右漸出，效果同選單中文 */
+/* 名稱在照片正中間，平常隱藏；滑鼠移入（觸控裝置是捲到畫面中間，程式加 .on）時照片變暗，兩行字一起由左往右滑入。
+   .gate 的遮罩固定不動，是兩行共用的隱形界線：--edge 是界線的柔邊寬度，在文字定位點的左側，字穿過後才變清楚 */
 .grid .pic::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 48% 42% at 50% 50%,rgb(24 16 10/.5),transparent),linear-gradient(rgb(24 16 10/.3),rgb(24 16 10/.36) 50%,rgb(24 16 10/.58));opacity:0;transition:opacity .5s}
-.name{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;color:#fff;text-shadow:0 1px 4px rgb(30 20 12/.6)}
-.name>*{--left:.08;opacity:0;transform:translateX(-48px);-webkit-mask:linear-gradient(90deg,rgb(0 0 0/var(--left)) 5%,#000 65%);mask:linear-gradient(90deg,rgb(0 0 0/var(--left)) 5%,#000 65%);transition:opacity .25s,transform 0s .25s,--left 0s .25s}
+.name{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;text-shadow:0 1px 4px rgb(30 20 12/.6)}
+.gate{--edge:80px;padding:8px 8px 8px var(--edge);margin-left:calc(8px - var(--edge));overflow:hidden;opacity:0;-webkit-mask:linear-gradient(90deg,transparent,#000 var(--edge));mask:linear-gradient(90deg,transparent,#000 var(--edge));transition:opacity .25s}
+.run{display:grid;justify-items:center;gap:8px;transform:translateX(calc(-100% - var(--edge)));transition:transform 0s .25s}
 .grid a:is(.on,:focus-visible) .pic::after{opacity:1}
-.grid a:is(.on,:focus-visible) .name>*{--left:1;opacity:1;transform:none;transition:opacity .2s var(--d,0s),transform .8s cubic-bezier(.3,.4,.4,1) var(--d,0s),--left .35s calc(var(--d,0s) + .75s)}
+.grid a:is(.on,:focus-visible) .gate{opacity:1;transition:opacity .15s}
+.grid a:is(.on,:focus-visible) .run{transform:none;transition:transform 1.8s cubic-bezier(.35,.35,.4,1)}
 @media(hover:hover){
  .grid a:hover .pic::after{opacity:1}
- .grid a:hover .name>*{--left:1;opacity:1;transform:none;transition:opacity .2s var(--d,0s),transform .8s cubic-bezier(.3,.4,.4,1) var(--d,0s),--left .35s calc(var(--d,0s) + .75s)}
+ .grid a:hover .gate{opacity:1;transition:opacity .15s}
+ .grid a:hover .run{transform:none;transition:transform 1.8s cubic-bezier(.35,.35,.4,1)}
 }
-.name p{--d:.15s}
 .grid h2{font-size:22px;line-height:1.3;letter-spacing:.14em;padding-left:.14em}
 .grid p{font-size:15px;line-height:1.3;letter-spacing:.18em;padding-left:.18em;color:#ee7843}
 /* 點作品後，縮圖放大到內頁第一張照片的位置 */
@@ -148,7 +151,7 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
  .cover .bars{left:4px;top:2px}.menu nav [lang=en]{letter-spacing:.2em;margin-right:-.2em}.menu{padding:2px 4px clamp(32px,100vh - 460px,200px)}.menu nav{margin-left:16px}
  .title{flex:1;display:grid;place-content:center}
 }
-@media(prefers-reduced-motion:reduce){.pic>img,.pic::after,.name>*,.bars i,nav a small{transition:none!important}.menu[open]{animation:none}}
+@media(prefers-reduced-motion:reduce){.pic>img,.pic::after,.gate,.run,.bars i,nav a small{transition:none!important}.menu[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -219,7 +222,7 @@ const works=[
 ];
 const $=i=>document.getElementById(i);
 const pic=(w,i,lazy)=>`<div class="pic"><img src="assets/work/${w.k}${String(i).padStart(2,'0')}.jpg" width="1800" height="1200" alt="${w.n}完工照 ${i}"${lazy?' loading="lazy"':''}></div>`;
-$('grid').innerHTML=works.map(w=>`<a href="#${w.id}">${pic(w,1,1)}<div class="name"><h2>${w.n}</h2><p>${w.p}</p></div></a>`).join('');
+$('grid').innerHTML=works.map(w=>`<a href="#${w.id}">${pic(w,1,1)}<div class="name"><div class="gate"><div class="run"><h2>${w.n}</h2><p>${w.p}</p></div></div></div></a>`).join('');
 // 漸顯上浮：作品捲進畫面時由下往上浮現，同時出現的依序錯開；捲回上方後再往下會重播
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,cards=[...$('grid').children];
 if(!still){
