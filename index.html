@@ -21,6 +21,7 @@
 body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.8 "Noto Serif TC","Songti TC","PMingLiU",serif;overflow-x:clip}
 h1,h2,h3{font-weight:400;margin:0;line-height:1.4;text-wrap:balance}
 h1{font-size:32px}h2{font-size:22px}h3{font-size:19px}
+main h1{line-height:1.2}h1 small{display:block;font-size:15px;line-height:1.3;color:var(--soft)}
 p,dl,dd{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 :focus:not(:focus-visible){outline:0}
@@ -55,6 +56,7 @@ nav small{font-size:13px;line-height:1.3;color:var(--soft)}
 nav a:hover small,nav a[aria-current] small{color:inherit}
 nav a:hover,nav a[aria-current]{color:var(--orange)}
 aside .ig{margin-top:auto;font-size:14px;color:var(--soft)}
+main:focus,main:focus-visible{outline:none}
 main{padding:44px 40px 72px 12px;min-height:100vh}
 [data-view]:not([data-view=work]):not([data-view=home]){max-width:1308px}
 [data-view=work]{max-width:1680px}
@@ -130,20 +132,21 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
  </aside>
  <main id="main" tabindex="-1">
   <section data-view="work" hidden>
-   <div class="head"><h1>作品</h1></div>
+   <div class="head"><h1><span lang="en">Works</span><small>作品</small></h1></div>
    <div class="grid" id="grid"></div>
   </section>
   <section data-view="project" hidden id="project"></section>
   <section data-view="about" hidden>
    <div class="two"><div>
-    <h1>概念先行，再談風格</h1>
-    <p style="margin-top:20px">設計不盲從流行，而是建立長期耐看的視覺結構。我們從您的生活方式與空間機能出發，把想法整理成一個清楚的概念，再落實到動線、收納、光線與材質。</p>
+    <h1><span lang="en">About</span><small>關於</small></h1>
+    <h2 style="margin-top:28px">概念先行，再談風格</h2>
+    <p style="margin-top:12px">設計不盲從流行，而是建立長期耐看的視覺結構。我們從您的生活方式與空間機能出發，把想法整理成一個清楚的概念，再落實到動線、收納、光線與材質。</p>
     <p>在這裡，我們珍惜每一份對美好生活的想像，相信空間不只是建構，更是生活態度的流動與綻放。</p>
     <dl class="info"><div><dt>專業證照</dt><dd>專業設計技術人員<br>建築物室內裝修工程管理乙級</dd></div><div><dt>服務地區</dt><dd>台南、高雄、屏東</dd></div><div><dt>統一編號</dt><dd>60471710</dd></div></dl>
    </div><div class="pic tall"><img src="assets/work/a05.jpg" width="1800" height="1200" alt="玄關旁的立體木格柵牆"></div></div>
   </section>
   <section data-view="service" hidden>
-   <h1>服務</h1><p class="lede">從預售屋到老屋，住家到店面</p>
+   <h1><span lang="en">Services</span><small>服務</small></h1><p class="lede" style="margin-top:16px">從預售屋到老屋，住家到店面</p>
    <ul class="list">
     <li><h3>居家設計</h3><p>整體住宅的格局、收納與風格規劃</p></li>
     <li><h3>商業空間</h3><p>把品牌精神轉化成店面與辦公場域</p></li>
@@ -155,7 +158,7 @@ dt{font-size:14px;color:var(--soft);line-height:1.5}dd{font-size:18px}
    <div class="start"><h2>從一份問卷開始</h2><p>告訴我們空間狀態、坪數、喜好的風格與預算，並選擇方便聯繫的時段，我們會用心閱讀，再與您聯繫。</p><a class="enter" href="https://djs880206.github.io/chengyi-consult/">填寫預約諮詢表</a></div>
   </section>
   <section data-view="contact" hidden>
-   <div class="two"><div><h1>聯絡</h1>
+   <div class="two"><div><h1><span lang="en">Contact</span><small>聯絡</small></h1>
     <dl class="info" style="margin-top:24px"><div><dt>地址</dt><dd><a href="https://www.google.com/maps?cid=12498824630886168721" target="_blank" rel="noopener">高雄市三民區北安街98號</a></dd></div><div><dt>電話</dt><dd><a href="tel:+88673110136">07 311 0136</a></dd></div><div><dt>服務時間</dt><dd>週一至週五 09:00–18:00</dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/c.y__interior_design/">成懿制所</a></dd></div></dl>
     <p style="margin:32px 0 18px">想聊聊您的空間，請先填寫預約問卷。</p><a class="enter" href="https://djs880206.github.io/chengyi-consult/">填寫預約諮詢表</a>
    </div><div class="pic"><img src="assets/work/c09.jpg" width="1800" height="1200" alt="木質床頭板與白色收納牆的臥室"></div></div>
